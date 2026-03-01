@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story 🎬</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:black;
+    color:white;
+}
+
+/* โลโก้เปิดเรื่อง */
+.intro{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    z-index:10;
+    font-size:5vw;
+    font-weight:700;
+    letter-spacing:8px;
+    animation:fadeOut 2s forwards;
+    animation-delay:2s;
+}
+
+/* วิดีโอ */
+video{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 2s ease;
+    z-index:-2;
+}
+
+/* overlay */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.3));
+    opacity:0;
+    transition:opacity 2s ease;
+    z-index:-1;
+}
+
+/* แถบโรงหนัง */
+.cinema-bar{
+    position:fixed;
+    left:0;
+    width:100%;
+    height:8vh;
+    background:black;
+    z-index:5;
+}
+
+.top-bar{ top:0; }
+.bottom-bar{ bottom:0; }
+
+/* เนื้อหา */
+.content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    transition:opacity 1s ease;
+}
+
+h1{
+    font-size:4vw;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.2vw;
+    opacity:0.7;
+    margin-bottom:30px;
+}
+
+button{
+    padding:14px 40px;
+    border:none;
+    border-radius:5px;
+    background:#e50914;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff1f2f;
+    transform:scale(1.05);
+}
+
+/* โลโก้เฟดออก */
+@keyframes fadeOut{
+    to{opacity:0; visibility:hidden;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- โลโก้เปิด -->
+<div class="intro" id="intro">
+    ทำงาน STORY
+</div>
+
+<div class="cinema-bar top-bar"></div>
+<div class="cinema-bar bottom-bar"></div>
+
+<video id="movie">
+    <source src="666.mp4" type="video/mp4">
+</video>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="content" id="content">
+    <h1>Episode 1</h1>
+    <p>เรื่องราวกำลังจะเริ่ม...</p>
+    <button onclick="startMovie()">▶ รับชมเลย</button>
+</div>
+
+<!-- เสียงตูม -->
+<audio id="boom">
+    <source src="boom.mp3" type="audio/mpeg">
+</audio>
+
+<!-- เพลงเปิดเรื่อง -->
+<audio id="bgm" loop>
+    <source src="intro.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// เล่นเสียงตูมตอนโหลด
+window.onload = function(){
+    const boom = document.getElementById("boom");
+    boom.play();
+};
+
+// เริ่มหนัง
+function startMovie(){
+    const video = document.getElementById("movie");
+    const overlay = document.getElementById("overlay");
+    const content = document.getElementById("content");
+    const bgm = document.getElementById("bgm");
+
+    content.style.opacity="0";
+    video.style.opacity="1";
+    overlay.style.opacity="1";
+
+    video.play();
+    bgm.play();
+
+    // พอวิดีโอจบ เด้งกลับหน้าหลัก
+    video.onended = function(){
+        window.location.href="next.html";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glass Ultra Welcome</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Itim',cursive;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* วิดีโอพื้นหลัง */
+video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+/* ตัวอักษรแก้วใส */
+.glass-text{
+    font-size:5vw; /* เล็กลง */
+    font-weight:bold;
+    text-decoration:none;
+    position:relative;
+    
+    /* ทำให้วิดีโอทะลุผ่านตัวอักษร */
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+
+    border:1px solid rgba(255,255,255,0.3);
+    padding:20px 40px;
+    border-radius:20px;
+
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    transition:0.4s ease;
+}
+
+/* เอฟเฟกต์ตอน hover */
+.glass-text:hover{
+    transform:scale(1.1);
+    box-shadow:0 12px 40px rgba(0,0,0,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline>
+    <source src="0.mp4" type="video/mp4">
+</video>
+
+<a href="next.html" class="glass-text">
+    ยินดีต้อนรับ
+</a>
+
+</body>
+</html>
